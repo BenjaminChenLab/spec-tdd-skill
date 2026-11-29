@@ -35,6 +35,8 @@ Before any work, check the model THIS session runs as. A run's judgment — the 
 
 The tier runs on recorded user authorization only (I22): **direct user invocation (`/spec-tdd-adversarial`) = the authorization**; arrived from a front-end (escalate's confirm ask, grill/adversarial-grill's gate line, supervisor's exit ask, a loop's pull-out ask) with the consent recorded on the handoff → proceed. **No consent on record and no direct invocation → STOP and ask** — the backstop against an upstream text that forgot to ask; the tier never launches on the machine's say-so alone. In a dispatched context with no user reach: STOP and report — the report IS the ask, relayed up.
 
+**In-principle ban inside the five drivers (maintainer ruling 2026-11-29):** arrivals routed by manager, task-dag, task-loop, supervisor, or escalate are in-principle banned — those drivers' computed/sniffed adversarial routes first suggest park-as-to-do (the adversarial-debt record + a later catch-up order), and a proceed needs the user's own very-good-reason statement plus time and token headroom, recorded on the handoff. An in-pipeline arrival WITHOUT that reason on record → the tier asks park-vs-proceed before Phase 1 (park = the debt record; the user's later order is the catch-up authorization). A direct standalone invocation stays the authorization (above) and carries the same bar — state the reason and check time + tokens before Phase 1.
+
 ## The 3 Phases (delta vs spec-tdd-coverage in **bold**)
 
 ### Phase 1 — Orchestrator writes the acceptance test

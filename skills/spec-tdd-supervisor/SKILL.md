@@ -167,6 +167,9 @@ coverage continuation as the recommendation — "it touches money"
 alone never triggers the exit. Only MOVE-money / CHANGE-auth /
 IRREVERSIBLY-corrupt-on-silent-wrongness exits: the top surfaces
 the I22 authorization ask at ITS entry, before any dispatch —
+**park-as-to-do is the recommended option (v1.43.0's in-principle
+ban: proceeding requires the user's own very-good-reason statement
+and time/token headroom)** —
 authorize → exit this skill and run spec-tdd-adversarial
 standalone (the requirement doc plus any already-written test hand
 over as REFERENCE INPUTS — the standalone run executes its own
@@ -319,7 +322,7 @@ The user downgrades the tier mid-run under time pressure → **dual channel**: S
 | Level-1 stopping to ask about a tier upgrade / switching tiers on its own | The template pre-resolves it (ORCHESTRATOR TIER CHECK + MODEL PIN); restate the handoff on re-dispatch |
 | Taking level-1's verbal test numbers on faith | Read the JUnit XML and recheck per class; only after unit conversion (methods vs invocations) still mismatching is it an anomaly |
 | The top fixing findings by hand | SendMessage to resume, or re-dispatch — the top only hands over facts; fixing by hand = the agent boundary collapsing |
-| A computed adversarial route making do at coverage inside this skill | The I22 ask at entry decides: authorize → exit and run `spec-tdd-adversarial` standalone — attack rounds aren't carried in MID economics; the doc and any written test hand over as reference inputs (the standalone run runs its own Phase 1). Decline → the one legal coverage continuation: debt line persisted + disclosed (I22) |
+| A computed adversarial route making do at coverage inside this skill | The I22 ask at entry decides (**park-as-to-do recommended — v1.43.0; proceeding needs the user's very-good-reason statement + time/token headroom**): authorize → exit and run `spec-tdd-adversarial` standalone — attack rounds aren't carried in MID economics; the doc and any written test hand over as reference inputs (the standalone run runs its own Phase 1). Decline → the one legal coverage continuation: debt line persisted + disclosed (I22) |
 | To save one dispatch, the top deep-reviews in-session itself | The deep review is a TOP dispatch — absorbing it = the judgment tier falling back into the session (the pre-v1.23.0 decline hole revives); the only exception: the no-dispatch degradation path (in-session review, tier disclosed — no ask, v1.41.0) |
 | The top silently overruling an auditor finding | Arbitration defaults to adopt; a rejection must carry the evidence the auditor lacked and surface to the user — a session of any tier never silently overrules a TOP auditor |
 | Writing summaries / pre-digested conclusions into the audit brief | Fixed checklist + doc paths (I19(c)) — a summary hands the session framing power; the auditor reads originals |
