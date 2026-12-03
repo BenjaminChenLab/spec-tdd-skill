@@ -134,6 +134,23 @@ JUnit XML summary numbers, never from full console dumps; the FINAL
 verification stays ONE run covering all related test classes (that
 round's XML is the only recheckable one).
 
+REPORT DIET (standing rule, carries into every nested brief you
+compose): intermediate phase reports (RED evidence, GREEN reports,
+per-phase updates) carry EVIDENCE ANCHORS ONLY — per command: the
+command, pass/fail counts read from JUnit XML, artifact paths, and
+deviation disclosures. No investigation narrative; full logs go to
+scratch files, paths only (field 2026-12-03: diet reporting lost zero
+case-level protection — the defect catch held).
+
+RED-PURITY DEPTH (band default, v1.44.0): quick-scan the RED evidence —
+confirm every case fails at the ASSERTION level (a failed expectation,
+never a setup/compile/error-level break) — then register the
+acceptance-test file hashes. Do NOT run per-case deep review on in-band
+units: the GREEN round re-runs every case and the final verification
+rechecks its numbers, so a mis-aimed case surfaces there; the TOP
+final-audit backstop sits above the whole run. Deep per-case RED review
+stays for adversarial-grade pull-outs only (above this band).
+
 DOC EDITS: report proposed requirement-doc edits; do not edit the doc
 yourself — the top-level session owns decision writeback.
 
