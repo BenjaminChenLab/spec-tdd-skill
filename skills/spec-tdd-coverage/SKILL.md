@@ -35,6 +35,8 @@ As spec-tdd: ground it, write behavioral black-box tests, **MUST be RED — incl
 
 **SCRATCH ROOT:** fill the handoff's SCRATCH ROOT with the absolute path of the tree the implementer works in — the repo root, or the unit's scratch-copy root in a parallel wave (a copy carries no `.git`, so the handoff's check falls back to a `pwd`-inside confirmation there).
 
+**Context guard (v1.45.2):** spec-tdd's Phase-2 context guard applies unchanged to this dispatch — the RUN-STATE checkpoint block in the handoff, checkpoint-and-return past the budget line, and the session-side transcript tripwire (35–40% band). Coverage units are the branchy, long-running tail; carry the guard block into your handoff verbatim.
+
 ```
 TASK: Implement {feature} so the acceptance test passes. Do NOT modify it — it is hashed and verified byte-for-byte on return;
 if it looks wrong, STOP and report — never silently weaken it.

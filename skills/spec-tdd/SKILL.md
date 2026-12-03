@@ -62,6 +62,8 @@ Before any work, check the model THIS session runs as. A run's judgment — the 
 
 **SCRATCH ROOT:** fill the handoff's SCRATCH ROOT with the absolute path of the tree the implementer works in — the repo root, or the unit's scratch-copy root in a parallel wave (a copy carries no `.git`, so the handoff's check falls back to a `pwd`-inside confirmation there).
 
+**Context guard (v1.45.2, session-side):** for long units, monitor the implementer's context — its transcript `~/.claude/projects/<project-slug>/<session-id>/subagents/agent-*.jsonl` (match by mtime ≈ dispatch moment), bytes ÷ ~5 ≈ accumulated tokens. The accepted band is 35–40% of the child's context window (user ruling 2026-12-03): past ~40%, or zero RUN-STATE/scratch writes >45 min while alive during active work → SendMessage "finalize RUN-STATE and return — planned continuation" (cooperative first); no return in ~10 min → TaskStop + a fresh continuation implementer whose brief orders inventory-first (re-derive state from the scratch, the acceptance test, git status; a mismatch is a STOP-and-report, never proceed-on-a-stale-index). A trip is a planned checkpoint, never a failure. (This guard rides every run of this machinery — including `spec-tdd-secretary`'s upgrade route and `spec-tdd-escalate`'s delegated runs — because they execute this file verbatim.)
+
 Handoff prompt:
 ```
 TASK: Implement {feature} so the acceptance test below passes.
@@ -85,6 +87,16 @@ scratch file and tail it — a bare pipe swallows the exit code); failure
 facts come from the JUnit XML summary numbers, never from full console
 dumps; the FINAL verification stays ONE run covering all related test
 classes (that round's XML is the only recheckable one).
+
+RUN-STATE CHECKPOINT (units likely to run over ~1h): maintain
+.spec-tdd/<feature>-RUN-STATE.md — update at every green-round
+boundary and before every wait: current step, verdicts so far, next
+action. Past ~90 min of total work, do NOT keep rolling silently —
+finalize the RUN-STATE and RETURN a checkpoint report (steps done,
+remaining, next action); the orchestrator re-dispatches a fresh
+continuation citing it (state on disk, fresh context, no lossy
+compaction). On any context rebuild your FIRST duty is re-reading
+the RUN-STATE + the acceptance test, disclosed in your report.
 
 SCRATCH ROOT: {absolute path of the tree you work in} — every `.spec-tdd/`
 path you write (your run log) is this prefix joined with a `/`, PASTED
