@@ -5,7 +5,7 @@ description: Use when the user says "spec-tdd-supervisor", or wants ONE settled 
 
 # spec-tdd-supervisor
 
-**REQUIRED BACKGROUND:** Understand the `spec-tdd` family first — the front-ends (`grill-spec-tdd`, `spec-tdd-escalate`), the tiers (`spec-tdd-lite` / `spec-tdd` / `spec-tdd-coverage` / `spec-tdd-adversarial`), and [PROTOCOL.md](../PROTOCOL.md) (I1–I22). This skill adds no new invariant and relaxes none: the tier machinery sinks to level-1 unchanged; what this file defines is the run **shape** layered on the family's outside — who sits at which layer, where judgment tokens are spent, and two recorded opt-ins (all-MID deviating from I19(a); the final review outsourced to a TOP auditor with the I21 ask retired — the session tier is no longer a premise of the shape). The outer drivers have three **parallel peers**: `spec-tdd-task-loop` (multi-task serial), `spec-tdd-task-dag` (multi-task parallel DAG), and this skill (single-unit full delegation) — the three never reference or dispatch each other: loop / dag level-1 runs the escalate machinery and never dispatches a sub-agent executing this skill; this skill likewise doesn't depend on their bodies (the monitoring and recovery machinery is self-contained in this file).
+**REQUIRED BACKGROUND:** Understand the `spec-tdd` family first — the front-ends (`grill-spec-tdd`, `spec-tdd-escalate`), the tiers (`spec-tdd-lite` / `spec-tdd` / `spec-tdd-coverage` / `spec-tdd-adversarial`), and [PROTOCOL.md](../PROTOCOL.md) (I1–I23). This skill adds no new invariant and relaxes none: the tier machinery sinks to level-1 unchanged; what this file defines is the run **shape** layered on the family's outside — who sits at which layer, where judgment tokens are spent, and two recorded opt-ins (all-MID deviating from I19(a); the final review outsourced to a TOP auditor with the I21 ask retired — the session tier is no longer a premise of the shape). The outer drivers have three **parallel peers**: `spec-tdd-task-loop` (multi-task serial), `spec-tdd-task-dag` (multi-task parallel DAG), and this skill (single-unit full delegation) — the three never reference or dispatch each other: loop / dag level-1 runs the escalate machinery and never dispatches a sub-agent executing this skill; this skill likewise doesn't depend on their bodies (the monitoring and recovery machinery is self-contained in this file).
 
 ## Overview
 
@@ -118,7 +118,7 @@ FAMILY FILES (if the skill is not invocable in your runtime, READ these
 from disk and follow them — the machinery lives there, not in this
 prompt):
 {family root}/skills/spec-tdd-escalate/SKILL.md (the routing you run),
-{family root}/skills/PROTOCOL.md (invariants I1–I22), and the chosen
+{family root}/skills/PROTOCOL.md (invariants I1–I23), and the chosen
 tier's {family root}/skills/<tier-name>/SKILL.md.
 
 FILE TOOLS (standing rule, carries into every nested brief you compose):
@@ -197,12 +197,14 @@ The CEILING is structural: adversarial is not carried in this
 run-shape either (hours-level attack depth contradicts the
 MID-delegation economics). A unit whose stakes would route above
 coverage: STOP and report BEFORE implementing — and the report
-FIRST works the money-adjacent carve-out (escalate's shape): a unit
+FIRST works the money-adjacent carve-out (I8 / escalate's shape): a unit
 that only READS the money system (recheck/lookup sweeps, display,
-reporting) makes the report say so and name the downgrade-to-
+reporting) OR writes only recoverable persistent financial attributes
+(rates, sync flags, config values — repairable via backfill, re-run, or
+config fix) makes the report say so and name the downgrade-to-
 coverage continuation as the recommendation — "it touches money"
-alone never triggers the exit. Only MOVE-money / CHANGE-auth /
-IRREVERSIBLY-corrupt-on-silent-wrongness exits: the top surfaces
+alone never triggers the exit. Only MOVE-money / ledger-or-settlement
+posting / CHANGE-auth / IRREVERSIBLY-corrupt-on-silent-wrongness exits: the top surfaces
 the I22 authorization ask at ITS entry, before any dispatch —
 **park-as-to-do is the recommended option (v1.43.0's in-principle
 ban: proceeding requires the user's own very-good-reason statement
@@ -310,7 +312,7 @@ Escalate's routing-hygiene asks cannot reach the user from inside a dispatched c
 
 - **Sniff gaps** (the doc only looks settled) → relay the gap list verbatim and ask the user "grill first, or settled and continue": **settled** → re-dispatch with the flag (a fresh level-1; the handoff notes the user's approval + the gap list; the gaps are visible to Phase 1); **grill** → exit this skill into the grill front-end.
 - **Multi-unit true shape** (the doc is really a bug list / a feature in slices — caught by the template's band carve-out) → relay, exit this skill, run a `spec-tdd` multi-unit run in the main session instead.
-- **Above-band stakes** (adversarial grade) → relay the stakes grounds + the money-adjacent carve-out verdict (one line each — a read-only reader of the money system names the downgrade-to-coverage continuation as the recommendation; per audit v1.37.0, the P0's fourth routing point) and ask the user: **Confirm adversarial** → **exit this skill**, run `spec-tdd-adversarial` standalone (a normal standalone tier run — attack rounds are hours-level depth, not carried in MID economics; this shape's session may be any tier, and adversarial's own tier disclosure applies there as usual (never asks, v1.41.0); the requirement doc and any written test hand over as **reference inputs** — the standalone run runs its own Phase 1 (direct-arrival shape), and the MID-written test is a draft to re-derive / harden, not an intake); **Downgrade → coverage**, re-dispatch with the recorded call, disclosed in the final report. Any other user ruling stands per I12.
+- **Above-band stakes** (adversarial grade) → relay the stakes grounds + the money-adjacent carve-out verdict (one line each — a read-only reader of the money system OR a recoverable persistent financial-attribute writer names the downgrade-to-coverage continuation as the recommendation; per audit v1.37.0, the P0's fourth routing point) and ask the user: **Confirm adversarial** → **exit this skill**, run `spec-tdd-adversarial` standalone (a normal standalone tier run — attack rounds are hours-level depth, not carried in MID economics; this shape's session may be any tier, and adversarial's own tier disclosure applies there as usual (never asks, v1.41.0); the requirement doc and any written test hand over as **reference inputs** — the standalone run runs its own Phase 1 (direct-arrival shape), and the MID-written test is a draft to re-derive / harden, not an intake); **Downgrade → coverage**, re-dispatch with the recorded call, disclosed in the final report. Any other user ruling stands per I12.
 - **No Agent tool** → fix spawn depth / environment and re-dispatch; never let level-1 self-test in place.
 - **Other terminal reports (catch-all)** — failure reports after the I9 breaker trips (3 failed repairs, a designed normal ending), SPEC-bucket decision needs (I10: re-opening the requirement is the user's call), every non-GREEN terminal not covered above: **relay verbatim (with objective evidence); the user decides**. A user-mandated re-dispatch is a fresh mandate and does not burn the watchdog's re-dispatch cap. **Counting is divided, three separate ledgers**: death re-dispatches (watchdog / recovery procedure) count against the cap of 2; the findings loop's re-dispatch is bounded by the final review's one round; user-mandated re-dispatches rest on the user's explicit call (disclosed) — never borrow across.
 

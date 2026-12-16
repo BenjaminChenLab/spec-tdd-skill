@@ -1,6 +1,6 @@
 ---
 name: spec-tdd-lite
-description: Use when the user says "spec-tdd-lite", or wants test-first development WITHOUT delegating to a subagent — ONE small/medium non-critical unit (a single feature, bugfix, or refactor) in a session you'll clear after, where full spec-tdd is overkill but shallow same-context tests are still a risk. Triggers on in-session acceptance-test-first, "too small for spec-tdd", light tier, quick feature work with green-lie risk.
+description: Use when the user says "spec-tdd-lite", or wants test-first development WITHOUT delegating to a subagent — ONE localized non-critical unit meeting I23's four axes (1 behavioral slice, ≤2 behavior-bearing files, low branch & write risk, disposable context), where full spec-tdd is overkill but shallow same-context tests are still a risk. Triggers on in-session acceptance-test-first, "too small for spec-tdd", light tier, quick feature work with green-lie risk.
 ---
 
 # spec-tdd-lite
@@ -21,14 +21,29 @@ Observed baseline: a diligent plain-TDD agent, on a small coupon feature, shippe
 
 ## When to Use
 - User says `spec-tdd-lite <feature>`.
-- ONE small/medium non-critical unit — no money/auth/data-loss surface, no branch-coverage-evidence demand — in a session you'll clear/compact after (the inner loop lives in the main context **by design**). A SECOND unit in the same session → stop liting: switch to `spec-tdd` multi-unit (delegation is what keeps the main context clean).
-- Routed here from `grill-spec-tdd` / `spec-tdd-escalate`: same rules; you are the tier now.
+- **ALL FOUR I23 lite eligibility checks hold** (measurable bounds, not vibes):
+  1. **1 independently testable unit** — one behavioral slice (one feature plus its own cohesive private/local helper, or one pure behavior-preserving refactor), counted by behavior rather than ticket ID. `> 1` independent slice or an internal multi-step dependency chain → `spec-tdd` **multi-unit**.
+  2. **≤ 2 behavior-bearing files** in one cohesive service/module, with a short in-session inner loop. Count ONLY files where this change introduces new behavior or alters existing behavior — or, for a pure behavior-preserving refactor, the **definition sites** where the restructuring itself happens (pure DTO/pass-through boilerplate, mechanical follow-on edits like rename/import propagation or dead-code deletion, and test-only edits do NOT count; logic-bearing SQL, mapper XML, and behavior-changing config DO count; DDL / schema migrations are never lite — they enter the IRREVERSIBLE-shape scan).
+  3. **Low branch complexity & low write blast-radius** — non-critical (no I8 money movement / ledger-settlement posting / auth / irreversible data loss), no complex branch surface (multi-layer fallbacks, state machines, parsing, concurrency), and no recoverable persistent financial-attribute writes into shared pipelines (`spec-tdd-coverage`).
+  4. **Disposable context** — a session you'll clear/compact after (the inner loop lives in the main context **by design**), OR a disposable level-1 subagent inside an outer driver. A SECOND unit in the same session → stop liting: switch to `spec-tdd` multi-unit.
+- Routed here from `grill-spec-tdd` / `spec-tdd-escalate` / `spec-tdd-secretary`: same rules; you are the tier now.
 
-**When NOT to use** — correctness-critical → `spec-tdd-adversarial`; need coverage evidence → `spec-tdd-coverage`; the work is big enough that delegation pays for itself → `spec-tdd`.
+**When NOT to use** — correctness-critical → `spec-tdd-adversarial` (I22); complex branching or recoverable persistent financial-attribute writes into shared pipelines → `spec-tdd-coverage`; multiple independent slices → `spec-tdd` multi-unit; 3+ behavior-bearing files or cross-service work → `spec-tdd`.
 
 ## Pre-flight — orchestrator tier disclosure (I21)
 
 Before any work, check the model THIS session runs as. A run's judgment — the test/spec, the verification, the failure routing — executes entirely in the orchestrator's own context; I19 pins every dispatch tier, but nothing can upgrade the session itself — which is why the disclosure exists. **The check never asks and never stops** (maintainer ruling 2026-11-25): **top tier — or any tier above it — in use, or no higher tier exists → silent, move on.** (Tier map, maintainer ruling 2026-10-13: TOP = the top workhorse tier — opus-class; the flagship-experimental tier above it, fable-class, is never required for a pin.) A non-top session → ONE announcement line — "non-top session — proceeding at this tier; disclosed in the final report" — then continue; the run never sits waiting on a tier answer (upgrading is the human's own `/model` decision). A non-top session here is the designed case — this tier is deliberately cheap; the announcement line is the whole ceremony.
+
+## Pre-flight — entry scope self-check (I23)
+
+Before Phase 1, verify that the settled scope actually fits `spec-tdd-lite` rather than riding an outdated early-draft tag (field 2026-12-11: a unit tagged `lite` while questions were open grew to 5 slices across 4 files before start):
+
+- **Fresh-check exemption:** arrived from `spec-tdd-escalate`, `spec-tdd-secretary`, or `grill-spec-tdd` with a freshly verified I23 four-axis check on the same settled scope → honor it and proceed (no redundant codebase grep unless scope changed since).
+- **Outer-driver authorized lite carve-out:** executing an outer-driver-authorized lite shape — `task-loop`'s merged closing light row, an active mid-run `POLICY` downgrade, a `mock-first` phase drop, or `supervisor`'s mid-run downgrade channel → pass untouched, disclosed in one line.
+- **Direct entry or doc/STATUS tag:** ignore any pre-written `lite` tag and check all four I23 axes against the actual settled shape (footprint-only `Grep`/`Read` if files are unlisted; greenfield fallback if no target tree exists):
+  - **All four hold** → proceed silently to Phase 1.
+  - **Any axis breached (interactive main session)** → STOP before Phase 1, name the exact breached axis, and refer up (`spec-tdd`, `spec-tdd` multi-unit, `spec-tdd-coverage`, or `spec-tdd-adversarial` via I22). For a **non-critical** unit (outside I8's predicate and no DDL), the user's explicit informed override ("run lite anyway") stands and MUST be **disclosed in the final report** (I12); a critical unit is NEVER overridable to lite. With no user reachable in a standalone context, run the measured tier — never lite on the machine's own say-so.
+  - **Any axis breached (dispatched level-1 subagent — `task-loop` / `task-dag` / `supervisor`)** → if the measured tier is **in-band**, upgrade in place (in `task-loop` / `task-dag`, coverage-grade runs at `spec-tdd` with a coverage-priority note in the report); STOP-and-report-up ONLY for **out-of-band** shapes (`multi-unit` in `supervisor`; `adversarial` in all drivers).
 
 ## Phase 1 — Write the acceptance test
 > **Arrived from `grill-spec-tdd`?** The acceptance test is already written and RED — skip this phase, start at Phase 2 (keep the grill's interpretation notes; Phase 3 re-examines them).
@@ -90,9 +105,11 @@ Then, in session: **verify each finding yourself** (re-run; don't trust the repo
 | Resolve an ambiguous requirement alone | Baseline failure #2. Ask the human — the reviewer surfaces it, the human decides it. |
 | Grind a stuck repair loop | Stall breaker fires → promote to `spec-tdd` or ask. |
 | Lite ×N in one session (a bug list, a batch of small items) | Pollution scales with N. The second unit belongs to a `spec-tdd` multi-unit run. |
-| Lite on a money/auth/data-loss feature | Wrong tier — refer out to `spec-tdd-adversarial` (the referral surfaces the I22 authorization ask; lite never invokes it directly). |
+| Blindly following a stale `spec-tdd-lite` tag from an earlier plan or STATUS doc | Run the I23 entry scope self-check against the ACTUAL settled shape: > 1 behavioral slice, 3+ behavior-bearing files, complex branching / persistent financial writes, or DDL → stop and refer up (unless an outer-driver carve-out or an informed non-critical user override applies, disclosed). |
+| Lite on a money/auth/data-loss feature | Wrong tier — refer out to `spec-tdd-adversarial` (the referral surfaces the I22 authorization ask; lite never invokes it directly, and critical units are never user-overridable to lite). |
 
 ## Red Flags — STOP
+- About to start Phase 1 on a direct entry without running the I23 entry scope self-check (or silently ignoring a breached axis with no outer-driver carve-out and no informed non-critical user override on record).
 - About to report done with no Phase-3 review on record (dispatch, or a disclosed degraded mode).
 - Reviewer returned "none" and you wrote the test yourself — re-read its two questions; "none" is earned by concrete probes, never assumed.
 - You are silently interpreting an ambiguous requirement the review hasn't surfaced.

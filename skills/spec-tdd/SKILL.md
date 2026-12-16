@@ -10,13 +10,13 @@ Two-tier TDD split across the agent boundary: **the orchestrator writes the acce
 
 **Core principle:** the acceptance test is authored before any impl exists, in a different context than the implementer — so it cannot have been reverse-engineered to mirror an implementation (the structural anti-green-lie guarantee). It can still be *wrong or shallow* — a misread or under-interrogated requirement produces a bad test — but that is a different failure mode, handled by RED-first, the Phase-3 adversarial read, the grill, and the attacker. **"Must be RED first"** is the built-in green-lie detector.
 
-**Protocol:** this skill operationally enforces the spec-TDD protocol — see [PROTOCOL.md](../PROTOCOL.md) for the canonical artifacts (A1–A16) and invariants (I1–I22).
+**Protocol:** this skill operationally enforces the spec-TDD protocol — see [PROTOCOL.md](../PROTOCOL.md) for the canonical artifacts (A1–A16) and invariants (I1–I23).
 
 ## When to Use
 - User says `spec-tdd <feature>` (the agreed trigger).
 - Implementing a feature where weak/vacuous AI-generated tests are a risk.
-- ONE small unit (a single bugfix-scale item, non-critical, in a session you'll clear after)? Use **`spec-tdd-lite`**, the family's in-session tier — acceptance test first, implement yourself, one fresh-context review.
-- MULTIPLE independent units — a bug list, several separate fixes, or a feature split into slices? Stay HERE: **Multi-unit runs** (`references/multi-unit.md`) loops the phases per unit. **Count before you run:** if the task names more than one bug/fix, you are multi-unit — do NOT write one acceptance suite over the whole batch, and do NOT `spec-tdd-lite` ×N.
+- ONE localized non-critical unit meeting all four I23 lite axes (1 behavioral slice, ≤ 2 behavior-bearing files, low branch complexity / no cross-pipeline persistent financial writes / no DDL, disposable context)? Use **`spec-tdd-lite`**, the family's in-session tier — acceptance test first, implement yourself, one fresh-context review.
+- MULTIPLE independent units — `> 1` independently testable behavioral slice (a bug list, several separate fixes, or a single-ticket feature decomposing into multiple distinct behaviors / an internal dependency chain; count behavioral slices, never ticket IDs)? Stay HERE: **Multi-unit runs** (`references/multi-unit.md`) loops the phases per unit. **Count before you run:** if the task names more than one independent behavioral slice, you are multi-unit — do NOT write one acceptance suite over the whole batch, and do NOT `spec-tdd-lite` ×N.
 - Any stack. Risk-tier how much verification you run (see below).
 
 ## Pre-flight — orchestrator tier disclosure (I21)
