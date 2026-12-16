@@ -11,6 +11,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **New skill `api-integration-guide`** — first non-spec-tdd-family skill developed in this repo (personal skill, installed to `~/.claude/skills/`). Produces API integration documents a frontend team can wire against without opening swagger or asking the backend. Every rule encodes a real failure from the 2026-10-21 sa-console platform-admin guide run (three acceptance rounds): the source-credibility ladder (live call > swagger > DTO/entity/enum source > requirements docs, with phantom-route errata), ✅/🔧 provenance marks with no silent blending, complete untruncated JSON examples, enum values copied from domain definitions casing-included, pre-existing routes demoted to stubs, per-API special-design rules blocks (special design is explained inside that API's own section, never only in global caveats), the seven-section document skeleton, a mandatory self-review checklist, and acceptance criteria. Files: `skills/api-integration-guide/SKILL.md` (process + disciplines) + `template.md` (skeleton, per-API segment template, stub/migration formats, worked exemplar trimmed from the golden document `dtmsCore_dev2/dtms-core/docs/api-reference/platform-admin-api-frontend-integration.md` v3, commit 14341a156). No fixture rerun — new skill, no family routing text touched.
 
+## [1.47.1] - 2026-12-16
+
+### Added
+
+- **Security lens coverage-completion sweep (maintainer's 「再找找還有沒漏的」 order, same day):** a family-wide inventory of every review/audit dispatch position against the v1.47.0 five questions found four gaps, all closed here:
+  - `spec-tdd-lite` Phase 3 fresh review: the template gains **Q3 — the security lens five questions over the impl diff** (same findings format; "no such code" names the search actually run); "two questions" → three, the RETURN list gains `security finding`, the degraded (no-dispatch) mode covers Q3 in-context, and the Red-Flag wording synced. Motive: lite is the family's highest-volume tier and the Cognito field record shows credential-flow bugs are independent of feature size; without this the lens depended on the global CLAUDE.md rule reaching the brief-composing session (dispatched auditors receive no CLAUDE.md — drift risk).
+  - `spec-tdd-secretary` upgrade-route final deliverable audit: **fourth checklist item (d)** — the five questions over the delivered diff (the three-item header synced to four). This is the deliverable-grade position the lite upgrade route previously closed without.
+  - `spec-tdd-task-loop` / `spec-tdd-task-dag` closing batch review: **sixth attack dimension (f)** — the five questions over the whole phase's accumulated diff (the "five attack dimensions" header synced to six; task-dag inherits via REQUIRED BASE). A feature phase is a shipping unit; this is the last eye before the phase report.
+  - `spec-tdd-task-loop` `references/eco-mode.md`: the per-card final audit copies the supervisor checklist by reference — its stale "four checklist items … a–d" text (staled by v1.47.0 itself) corrected to five / a–e.
+- README: version header 1.47.1 + the lite and task-loop role-table rows synced.
+
+### Standing-rule note
+
+- **Scanned and deliberately left unchanged (per standing rulings):** task-loop Phase 0's plan-review (decomposition-scoped; the plan audit that follows carries the lens), `spec-tdd` / `spec-tdd-coverage` encoding audits (ruling scope C — not this round), and the adversarial family (attacker briefs, dry-loop rotating lenses, grill-auditor Parts A/B — I22 default-off). No fixture rerun: brief content only, no routing/tier/verification mechanics changed.
+
 ## [1.47.0] - 2026-12-16
 
 ### Added
