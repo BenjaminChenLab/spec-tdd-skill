@@ -27,6 +27,7 @@ Brief B (the adversarial hunter) is adversarial spend — default DISABLED, laun
   - **Hunt the question nobody asked** — a materially-relevant dimension the plan has NO decision on (grill-coverage gap, the standard lens's (f)); surface it as a pending decision with its consequence, never propose-and-settle (I12).
   - **Argue the strongest case AGAINST the ordering, then state whether it survives.**
   - **Deliver at least one interaction risk nobody listed** — or state honestly, after N genuinely distinct attempts, that none was found (a forced fake finding is worse than none).
+  - **Security lens, asked adversarially** — carry the standard brief's mandatory security lens (five questions, spec-2nd-opinion Step 1) verbatim into Brief B — the hunter sees only its own brief — then add the hunter's posture: don't check the questions against the plan's own description of the change — trace them against the actual code, and hunt the surface the plan never mentions (the credential path it assumes stays server-side, the scoping it assumes is inherited, the fail-open path it never ruled on).
   - Same evidence rules: per-item VERDICT + `file:line`; every "OK" names the attack attempted.
 
 ### Step 2 — Dispatch BOTH, concurrently, in the same turn

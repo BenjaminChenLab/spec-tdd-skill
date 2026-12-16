@@ -14,7 +14,7 @@ The light fast pipeline for one discussed unit: take the settled plan, run it th
 **The recorded opt-in (the clean-fire consent).** Invoking this skill pre-registers the handoff from the audit station to the implementation station: on a clean audit close the session announces one line and fires — **no fresh go-ahead ask**. This consent explicitly covers a symmetric in-lane station switch (`lite → spec-tdd` OR `spec-tdd → lite`) directed by Step 1's item (g) tier-fit verdict on an otherwise clean plan (announced with four-axis rationale, never asked; speed matters on downgrades and safety matters on upgrades). This is an explicit, recorded exception to the family's never-implement-before-an-approved-gate landing (and to the maintainer's standing rule that an agreed plan is still not approval to build): here the invocation IS the approval, scoped to this skill's clean path only. Every non-clean state (and every out-of-lane referral) still stops (below), and the close report discloses that the run was fired on this consent.
 
 **Clean defined (the fire predicate — all five, from the audit's close):**
-1. The auditor's **plan-substance position** endorses the plan (no critical claim refuted on items (a)–(f));
+1. The auditor's **plan-substance position** endorses the plan (no critical claim refuted on items (a)–(f) and the security lens);
 2. **Zero plan-substance amendments** folded into the write-back;
 3. **Zero pending user decisions** restated at the close;
 4. **Zero residual risks** the audit surfaced;
@@ -57,11 +57,11 @@ The audit's precondition is a plan on disk (I17: settled only in conversation = 
 
 ## Step 1 — the audit station
 
-Run `spec-2nd-opinion` (its Step 1 brief assembly — background with evidence, the plan as-is, falsifiable claims, stock checklist (a)–(f), output format, standing file-tools rule — the ONE read-only TOP background dispatch with its death/re-dispatch rules, Step 3 merge-and-gate, and write-back) **WITH ONE secretary-owned checklist extension** (permitted by `spec-2nd-opinion`'s "at minimum", no multi-task decomposition extension):
+Run `spec-2nd-opinion` (its Step 1 brief assembly — background with evidence, the plan as-is, falsifiable claims, stock checklist (a)–(f) + the security lens, output format, standing file-tools rule — the ONE read-only TOP background dispatch with its death/re-dispatch rules, Step 3 merge-and-gate, and write-back) **WITH ONE secretary-owned checklist extension** (permitted by `spec-2nd-opinion`'s "at minimum", no multi-task decomposition extension):
 
 - **(g) Tier & scope-fit verification (I23, zero extra dispatches):** state the provisional implementation station (`spec-tdd-lite` or `spec-tdd`) and I23's four measurable bounds in the brief; ask the TOP read-only auditor to verify against the actual codebase whether the real behavior-bearing file count, hidden callers / shared pipelines, behavioral slice count, branch complexity, and write risk fit the provisional station.
 - **Decoupled output format (REQUIRED in the brief):** instruct the auditor to emit TWO separate verdicts so an in-lane tier switch never falsely flips plan substance to `disagree`:
-  1. `AUDITOR POSITION: agree | disagree` + required amendments — covering **plan substance** (checklist items (a)–(f)) ONLY;
+  1. `AUDITOR POSITION: agree | disagree` + required amendments — covering **plan substance** (checklist items (a)–(f) + the security lens) ONLY;
   2. `TIER-FIT VERDICT (item g): fit | upgrade-to-spec-tdd | downgrade-to-lite | refer-out (coverage | multi-unit | critical | IRREVERSIBLE)` — each backed by `file:line` four-axis evidence. A `downgrade-to-lite` verdict MUST verify all codebase-verifiable I23 lite bounds explicitly (1 behavioral slice, ≤ 2 behavior-bearing files — or ≤ 2 definition sites for a pure refactor — low branch & low write-risk, no DDL).
 
 Then append the **audit close stamp** to the plan doc (manager S4's resume discipline, reused — **MUST carry the audited provisional station, item (g)'s verdict, and the four-axis summary on disk**):
