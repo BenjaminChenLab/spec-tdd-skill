@@ -91,6 +91,10 @@ Answer three questions with concrete cases:
        fail-open exception paths where fail-closed is required, missing corporate/entity scoping;
    (5) degradation — per dependency (cache/pool/upstream): fail open or fail closed, consistent
        with the documented ruling.
+   Method rules (they ride the five questions — v1.48.0): full capability before any grade (an
+       externally issued token's reach = the ISSUER's real permission surface, never the project's
+       own notes); grade = the worst traced consequence, an untraced chain is PROVISIONAL; every
+       lane per must-block control; a cited defense is verified, never assumed.
 
 RETURN: findings list (missing case / vacuous assertion / silent interpretation / security finding / none).
 Do NOT edit any file.
