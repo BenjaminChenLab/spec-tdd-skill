@@ -39,7 +39,7 @@ git update-ref refs/heads/task/<card> $COMMIT
 unset GIT_INDEX_FILE                           # the working tree was never touched
 ```
 
-## Step 3 — close the card (task-dag's eco order, unchanged)
+## Step 3 — close the card (the per-card-audit order — parallel-sessions' own; task-dag's default since v1.50.0 is `lean`)
 
 per-card TOP final audit (read-only, over the landed diff) → `git merge --no-ff task/<card>` into the integration branch → push → board row update (commit hash + audit verdict).
 

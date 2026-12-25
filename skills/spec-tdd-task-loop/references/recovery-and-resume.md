@@ -1,6 +1,6 @@
 # Recovery and resume — spec-tdd-task-loop (progressive reference)
 
-Part of `spec-tdd-task-loop` (v1.36.0 progressive split — the SKILL.md's flow pointers load this file on demand). **Read it at any breakpoint: a session break / context corruption with a task half-finished, an agent killed by a 429, a soft-wedge or zombie-wait diagnosis (watchdog item 5), or an announced absence (the going-dark gate).** A healthy uninterrupted run never reads it.
+Part of `spec-tdd-task-loop` (v1.36.0 progressive split — the SKILL.md's flow pointers load this file on demand). **Read it at any breakpoint: a session break / context corruption with a task half-finished, an agent killed by a 429, a soft-wedge or zombie-wait diagnosis (watchdog item 5), or an announced absence (the going-dark gate).** A healthy uninterrupted run never reads it. **Mode note (v1.50.0):** under the `lean` default read "level-1" below as the card's implementer (one agent, no nested children); a continuation inventories from `REPORT.md`, `RUN-STATE.md`, the RED copies and the RED-time hashes, and re-REDs any acceptance-test edit (I14).
 
 ---
 

@@ -1,6 +1,6 @@
 # Mock-first contract development — spec-tdd-task-loop (progressive reference)
 
-Part of `spec-tdd-task-loop` (v1.36.0 progressive split — the SKILL.md's flow pointers load this file on demand). **Read it when upstream dependencies (external API, another team's service) are unreleased / unsettled and the phase must develop against a mock.** A settled-upstream phase never reads it.
+Part of `spec-tdd-task-loop` (v1.36.0 progressive split — the SKILL.md's flow pointers load this file on demand). **Read it when upstream dependencies (external API, another team's service) are unreleased / unsettled and the phase must develop against a mock.** A settled-upstream phase never reads it. **Mode note (v1.50.0):** the tier drop below applies under `eco` / `full`; under the `lean` default a card has no tier to drop — a mock-phase card runs the lean shape against the mock and nothing further is reduced.
 
 ---
 
