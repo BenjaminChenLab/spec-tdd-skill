@@ -1,3 +1,11 @@
+# Orchestrator modes — spec-tdd-task-loop (progressive reference)
+
+Part of `spec-tdd-task-loop`. **Read it when the phase invocation carries the `eco` or the `full` token.** Runs in the default `lean` mode never read it. It holds what only those two modes need: the two-context division of labor, the self-testing ban as those modes enforce it, the in-loop tier band, the nested spawn-depth check, the level-1 dispatch template (moved verbatim from SKILL.md at v1.50.0), and the mid-run tier-downgrade rules. `eco`'s per-card economics and final audit are in `eco-mode.md`; everything else — Phase 0, Pre-flight, the lightweight gate's compile and file-scope items, the watchdog, the closing procedure — is SKILL.md's, unchanged. **Reading note:** the moved text says "the phase-end total-coverage pass" — since v1.50.0 that procedure is SKILL.md's **closing evidence** (the changed-class union plus a coverage report; the full suite in CI, or the mandatory local full run); under these modes the tier band still decides what each card runs.
+
+---
+
+## The two contexts per card
+
 | Layer | Who | Does | Forbidden |
 |---|---|---|---|
 | Top-level orchestrator | the main session (program conductor) | cross-task flow, the lightweight gate, status-section upkeep, decision write-back, commits | deep code review, running the tests itself, writing acceptance tests, implementing |
