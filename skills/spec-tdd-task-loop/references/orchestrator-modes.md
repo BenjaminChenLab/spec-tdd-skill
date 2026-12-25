@@ -1,6 +1,6 @@
-# Orchestrator modes — spec-tdd-task-loop (progressive reference)
+# The `full` mode — spec-tdd-task-loop (progressive reference)
 
-Part of `spec-tdd-task-loop`. **Read it when the phase invocation carries the `eco` or the `full` token.** Runs in the default `lean` mode never read it. It holds what only those two modes need: the two-context division of labor, the self-testing ban as those modes enforce it, the in-loop tier band, the nested spawn-depth check, the level-1 dispatch template (moved verbatim from SKILL.md at v1.50.0), and the mid-run tier-downgrade rules. `eco`'s per-card economics and final audit are in `eco-mode.md`; everything else — Phase 0, Pre-flight, the lightweight gate's compile and file-scope items, the watchdog, the closing procedure — is SKILL.md's, unchanged. **Reading note:** the moved text says "the phase-end total-coverage pass" — since v1.50.0 that procedure is SKILL.md's **closing evidence** (the changed-class union plus a coverage report; the full suite in CI, or the mandatory local full run); under these modes the tier band still decides what each card runs.
+Part of `spec-tdd-task-loop`. **Read it when the phase invocation carries the `full` token.** Runs in the default `lean` mode never read it. It holds what only that mode needs: the two-context division of labor, the self-testing ban as that mode enforces it, the in-loop tier band, the nested spawn-depth check, the level-1 dispatch template (moved from SKILL.md at v1.50.0), and the mid-run tier-downgrade rules; everything else — Phase 0, Pre-flight, the lightweight gate's compile and file-scope items, the watchdog, the closing procedure — is SKILL.md's, unchanged. **Reading note:** the moved text says "the phase-end total-coverage pass" — since v1.50.0 that procedure is SKILL.md's **closing evidence** (the changed-class union plus a coverage report; the full suite in CI, or the mandatory local run); under this mode the tier band still decides what each card runs.
 
 ---
 
@@ -9,21 +9,21 @@ Part of `spec-tdd-task-loop`. **Read it when the phase invocation carries the `e
 | Layer | Who | Does | Forbidden |
 |---|---|---|---|
 | Top-level orchestrator | the main session (program conductor) | cross-task flow, the lightweight gate, status-section upkeep, decision write-back, commits | deep code review, running the tests itself, writing acceptance tests, implementing |
-| level-1 sub-agent (**TOP**, I19; **eco exception — all MID + a TOP final audit per card, see `eco-mode.md`**) | the spec-tdd orchestrator for ONE task (runs the escalate machinery) | write the acceptance test (RED), encoding audit, dispatch level-2, verify personally (re-run / coverage / hash), tier-required attack rounds; the lite route: solo implementation + a fresh-context review dispatch (that tier's own mechanical shape) | implementing production code itself (non-lite tiers — exception per the template's TIER BAND), git writes |
+| level-1 sub-agent (**TOP**, I19; **under `full`: TOP**) | the spec-tdd orchestrator for ONE task (runs the escalate machinery) | write the acceptance test (RED), encoding audit, dispatch level-2, verify personally (re-run / coverage / hash), tier-required attack rounds; the lite route: solo implementation + a fresh-context review dispatch (that tier's own mechanical shape) | implementing production code itself (non-lite tiers — exception per the template's TIER BAND), git writes |
 | level-2 implementer (**MID**, I19) | the implementer | implement to green + its own unit tests | touching the acceptance test (hash-locked), git writes |
 
 **Coverage and adversarial are not carried inside the loop per-task** (see the tier band below): adversarial-grade units are **pulled out of the loop and run standalone — the standalone run launches only on the user's recorded I22 authorization** (the Phase 0 sniff pre-pulls; its pull-out list rides the double-consent gate's ask — a decline runs the card in-loop at the band tier with an adversarial-debt board row, a consented downgrade; a routing-point discovery mid-loop STOPs and reports immediately, the report IS the ask — I22's fallback); coverage-grade units stay in-loop at the standard tier, booked on the **coverage-priority list** (a board section) — the phase-end total-coverage pass (the closing section) is their convergence point, attacked first.
 
 **Why self-testing is banned (one agent writing code + tests + judging itself): circular reasoning.** The implementer's blind spots enter both the code and the test simultaneously; green becomes self-fulfilling. Separating implementer and orchestrator means the acceptance test is locked by a different context before the implementation exists — hash-locking the acceptance test, bit-identical verification before and after dispatch (I4, executed at level-1). This is the reason the whole family exists. In the task loop, tiers above lite are equally non-negotiable; **lite's solo mode is the entry tier's known trade, available again inside the loop since v1.20.0** (the compensation = a mandatory fresh-context review dispatch — loop economics settled: small cards don't pay the two-context tax); **if level-1 cannot dispatch nested dispatches (lite's review dispatch counts too), the only legal action is to stop and report — never degrade into unreviewed self-testing.**
 
-## Pre-flight under these modes (standing in for SKILL.md's items 3 and 4)
+## Pre-flight under this mode (standing in for SKILL.md's items 3 and 4)
 
 3. **Tier band (structural, not policy, not an ask).** The in-loop tier band = **lite … spec-tdd** (user ruling 2026-10-25): escalate routing runs unchanged inside the band (including lite — the solo + fresh-review shape for small cards; the v1.18.1 in-loop lite ban was reversed as of v1.20.0: small cards don't pay the two-context tax). **Coverage and adversarial are structurally not carried per-task**: per-card coverage multiplies the family's most expensive common tier ×N while seeing each card in isolation — coverage evidence belongs to the phase-wide union, so it lands ONCE in the phase-end total-coverage pass (the closing section); coverage-grade cards stay in-loop at the standard tier, booked on the **coverage-priority list** (their convergence point = the end pass, attacked first). Adversarial-grade units keep the **pull-out escape hatch** — the Phase 0 sniff pre-pulls and the double-consent gate carries the I22 authorization (a decline = in-band + the debt row; **v1.43.0: the pull-out ask recommends park-as-to-do — proceeding requires the user's own very-good-reason statement and time/token headroom**); a level-1 whose routing discovers stakes above the band (before implementing) → STOP and report, the top pulls it out on the user's recorded authorization, **never silently below the deserved reading**. The user mid-run demanding adversarial for some critical task → same pull-out; in-loop unlocking does not exist.
 4. **Nested spawn depth check.** The default spawn depth limit leaves the level-1 sub-agent without the Agent tool → it cannot dispatch level-2. Fix: environment variable **`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=3`**, set in the top-level session's launch environment (somewhere the harness reads — the settings env block or the launching shell's environment; exporting inside some Bash call cannot affect the parent that spawns sub-agents). Verification: the dispatch template carries "if you have no Agent tool, STOP and report immediately" — if it reports having the tool on the first task, the setting is live.
 
-## The dispatch template (`eco` / `full`)
+## The dispatch template (`full`)
 
-Dispatch level-1 with this template (background mode; the model named in the Agent call; the task doc's path shorthands restored to absolute paths; `{family root}` filled with the skill family's install location; SCRATCH ROOT = this run's absolute scratch root). It is the pre-v1.50.0 template, moved verbatim — the MODE line is the only edit: `full` is what `default` used to mean. **Append one line to the brief (v1.50.2), outside the template:** `CODE RULES: {absolute path to .spec-tdd/CODE-RULES.md}` — the project's conventions by path (SKILL.md Pre-flight item 8); the agent reads them before any code is written and carries the path into every nested brief.
+Dispatch level-1 with this template (background mode; the model named in the Agent call; the task doc's path shorthands restored to absolute paths; `{family root}` filled with the skill family's install location; SCRATCH ROOT = this run's absolute scratch root). It is the pre-v1.50.0 template; its MODEL PIN block was rewritten at v1.51.0 when the `eco` mode was removed, the rest is unchanged. **Append one line to the brief (v1.50.2), outside the template:** `CODE RULES: {absolute path to .spec-tdd/CODE-RULES.md}` — the project's conventions by path (SKILL.md Pre-flight item 8); the agent reads them before any code is written and carries the path into every nested brief.
 
 ### Level-1 dispatch template
 
@@ -37,23 +37,12 @@ BY NAME if it is available in your runtime. If it is not, do NOT improvise
 a lighter version from this prompt — read FAMILY FILES below and run that
 machinery exactly.
 
-MODEL PIN — MODE: {eco | full}. full: you run TOP and your
-implementer is level-2 MID (I19); your encoding-audit / fresh-review
-dispatch is TOP (I19(a)). eco: you AND every dispatch you make
-(encoding audit, lite fresh reviewer, implementer) run the MID tier —
-name it explicitly in every Agent call, never let one silently inherit
-the session model. The judgment backstop is a TOP-tier read-only
-final-audit dispatch the TOP-LEVEL session runs over your deliverable
-at task close, before commit — you never see it, and it changes
-nothing in your machinery. ORCHESTRATOR TIER CHECK — PRE-RESOLVED
-under eco (all-MID machinery with a TOP final-audit backstop; the
-check never asks anywhere, v1.41.0): do NOT stop to ask about
-upgrading; carry "session tier disclosed (eco all-MID opt-in, at
-invocation)" into your report disclosures. eco adds one
-RETURN duty: WRITE your full RETURN report to
-.spec-tdd/<task>/REPORT.md (SCRATCH ROOT-anchored) — the final audit's
-brief references it by path, and it is the audit-phase resume
-substrate.
+MODEL PIN: you run TOP and your implementer is level-2 MID (I19); your
+encoding-audit / fresh-review dispatch is TOP (I19(a)). Name the tier
+explicitly in every Agent call; never let one silently inherit the
+session model. ORCHESTRATOR TIER CHECK (I21 — never asks, v1.41.0): do
+NOT stop to ask about upgrading; a non-top session is disclosed in your
+report ("session tier disclosed").
 
 No self-testing OUTSIDE the lite tier. Same-context test+implementation is
 circular reasoning: the implementer's blind spots enter both the code and
@@ -244,7 +233,7 @@ naming/structure), locally decided rule details  5) prior-test adaptations
 with per-file rationale.
 ```
 
-## Mid-run tier downgrades (these modes only)
+## Mid-run tier downgrades (this mode only)
 
 The user may at any moment downgrade the tier for time pressure — including mid-task:
 

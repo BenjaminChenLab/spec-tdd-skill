@@ -11,6 +11,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **New skill `api-integration-guide`** — first non-spec-tdd-family skill developed in this repo (personal skill, installed to `~/.claude/skills/`). Produces API integration documents a frontend team can wire against without opening swagger or asking the backend. Every rule encodes a real failure from the 2026-10-21 sa-console platform-admin guide run (three acceptance rounds): the source-credibility ladder (live call > swagger > DTO/entity/enum source > requirements docs, with phantom-route errata), ✅/🔧 provenance marks with no silent blending, complete untruncated JSON examples, enum values copied from domain definitions casing-included, pre-existing routes demoted to stubs, per-API special-design rules blocks (special design is explained inside that API's own section, never only in global caveats), the seven-section document skeleton, a mandatory self-review checklist, and acceptance criteria. Files: `skills/api-integration-guide/SKILL.md` (process + disciplines) + `template.md` (skeleton, per-API segment template, stub/migration formats, worked exemplar trimmed from the golden document `dtmsCore_dev2/dtms-core/docs/api-reference/platform-admin-api-frontend-integration.md` v3, commit 14341a156). No fixture rerun — new skill, no family routing text touched.
 
+## [1.51.0] - 2026-12-25
+
+### Changed
+
+- **`spec-tdd` multi-unit runs are lean by default — one implementer per unit, the per-unit encoding audit deferred to ONE mandatory batch-end review (maintainer ruling 2026-12-25).** Field motive: with v1.50.0 the small-phase route had inverted — a phase of at most three tasks went to `spec-tdd`'s multi-unit run at two dispatches per unit (a TOP encoding audit + a MID implementer) plus a batch audit, while a four-card lean phase paid one MID per card plus one TOP review; "this should be optimized the same way". The same audit-plan method now rides the unit plan:
+  - **What does not change:** the orchestrator writes every unit's spec itself, sees its RED in person (I3), and hash-locks it (I4) — the test is never the implementer's, so the test authorship stays stronger than task-loop's lean, where the implementer writes the test.
+  - **What moves:** the per-unit fresh-context encoding audit (I13) is dispatched only for a unit flagged `early`; every other unit's audit lands in the batch-end review.
+  - **The audit plan** (rides the unit plan, surfaced with it): automatic `early` triggers SIZE (an expected file set of 5 or more), STAKES (deletes / purges / bulk-updates / changes authorization / coverage-grade), FAN-OUT (a symbol two or more later units consume); ceiling of 8 `end` units; the user may add or remove any unit; mid-run triggers (a unit failing its Phase 3 verification twice, a disclosed spec deviation) fire one audit of at most 3 units.
+  - **The batch-end review** — mandatory, never skipped by the agent (I24): ONE fresh-context TOP read-only audit over the batch diff and every `end` unit's spec; checklist = test strength per unit, unit-vs-plan conformance, diff correctness, disclosure consistency, the security lens, cross-unit inconsistency, the design-efficiency and clean-code lenses; findings fixed by a continuation implementer and re-checked by the same auditor, one round; verdicts written to a pasted output path. A dead auditor gets one fresh re-dispatch, then the unit's result is held and the user is told.
+  - **`audit` token** — restores the pre-v1.51.0 shape: an encoding audit before every dispatch. Scope: every multi-unit run (small feature phases and bug batches); a single-unit `spec-tdd` run is unchanged.
+  - Also: `spec-tdd-manager`'s small-phase row (one MID per unit, the mandatory batch-end review as the close), PROTOCOL (I24 extended to the multi-unit default; header 1.51.0), README (version header, the spec-tdd and manager rows, the cost table).
+
+### Removed
+
+- **The `eco` per-card mode (v1.26.0 – v1.50.x; maintainer ruling 2026-12-25).** With `lean` below it and `full` above, `eco` — all-MID machinery plus one TOP audit per card — no longer earned a name: a user who wants every card reviewed takes `full` (one more TOP dispatch per card, and the test is written and audited by the top tier before any code exists), a user who wants economy takes `lean`. Gone: the `eco` token, `references/eco-mode.md`, every `under eco / full` qualifier (now `under full`), and the level-1 template's MODEL PIN block (rewritten for `full` only — the rest of the moved template is unchanged). task-loop / task-dag keep two per-card modes: `lean` (the default) and `full`.
+
+### Standing-rule note
+
+- No fixture rerun: the multi-unit loop's audit timing changed and one opt-in mode was removed; no routing or tier predicate changed. Design record: section 10 of `docs/blueprints/2026-12-25-v1.50-lean-default-rationale-grounding-review-lenses.md`.
+
 ## [1.50.2] - 2026-12-25
 
 ### Added
