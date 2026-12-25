@@ -15,7 +15,7 @@
 
 ## The dispatch template (`eco` / `full`)
 
-Dispatch level-1 with this template (background mode; the model named in the Agent call; the task doc's path shorthands restored to absolute paths; `{family root}` filled with the skill family's install location; SCRATCH ROOT = this run's absolute scratch root). It is the pre-v1.50.0 template, moved verbatim — the MODE line is the only edit: `full` is what `default` used to mean.
+Dispatch level-1 with this template (background mode; the model named in the Agent call; the task doc's path shorthands restored to absolute paths; `{family root}` filled with the skill family's install location; SCRATCH ROOT = this run's absolute scratch root). It is the pre-v1.50.0 template, moved verbatim — the MODE line is the only edit: `full` is what `default` used to mean. **Append one line to the brief (v1.50.2), outside the template:** `CODE RULES: {absolute path to .spec-tdd/CODE-RULES.md}` — the project's conventions by path (SKILL.md Pre-flight item 8); the agent reads them before any code is written and carries the path into every nested brief.
 
 ### Level-1 dispatch template
 

@@ -72,7 +72,7 @@ Impl (may read, to judge what's tested — the TEST is the subject): {paths}
 
 FILE TOOLS (standing rule): local files are read ONLY with Read/Glob/Grep (Bash cat as fallback); NEVER open file:// URLs with any browser tool (Playwright MCP, webReader, or similar); if native file tools seem missing or unloadable, STOP and report back 'missing file tools' — never improvise with a browser
 
-Answer three questions with concrete cases:
+Answer four questions with concrete cases:
 1. TEST vs IMPL — name a subtly-WRONG implementation that still passes every test,
    or show none exists. Probe untested dimensions: boundaries, error paths, input shapes,
    assertions with no discriminating power (would fail nothing if the requirement were violated).
@@ -95,12 +95,23 @@ Answer three questions with concrete cases:
        externally issued token's reach = the ISSUER's real permission surface, never the project's
        own notes); grade = the worst traced consequence, an untraced chain is PROVISIONAL; every
        lane per must-block control; a cited defense is verified, never assumed.
+4. TWO MORE LENSES (v1.50.2) — DESIGN-EFFICIENCY: obviously wasteful designs only
+   (a remote call to the same target inside a loop without caching, a database
+   query per loop iteration, a whole set loaded then filtered row by row, a
+   result re-fetched or re-computed in the same request, one-by-one sends where
+   a batch call exists) — no measurement, no tuning; CLEAN-CODE: ordinary
+   code-review bar (dead code and debug leftovers, misleading names, duplicated
+   logic, deep nesting, missing or wrong documentation on business methods,
+   breaches of the project's code rules). Project code rules: {absolute path to
+   .spec-tdd/CODE-RULES.md — the orchestrator writes it once, conventions only
+   (spec-2nd-opinion Step 1's CODE RULES block), or writes "none on file"}.
+   Each finding VERDICT + file:line naming the pattern, LOW by default.
 
-RETURN: findings list (missing case / vacuous assertion / silent interpretation / security finding / none).
+RETURN: findings list (missing case / vacuous assertion / silent interpretation / security finding / design-efficiency or clean-code finding / none).
 Do NOT edit any file.
 ```
 
-**No dispatch tool available** (you are running inside a subagent — lite normally runs in the main session)? Degraded mode, and it must be disclosed: run Q1 as concrete mutation checks (break the impl, re-run, expect RED), Q2 as a line-by-line audit against the requirement (spec doc or in-context — nothing is dispatched), and Q3 as the same five-question security read of the diff in-context — then state in the final report that the review was **same-context, not fresh-context**. A silent improvised review is worse than a disclosed degraded one.
+**No dispatch tool available** (you are running inside a subagent — lite normally runs in the main session)? Degraded mode, and it must be disclosed: run Q1 as concrete mutation checks (break the impl, re-run, expect RED), Q2 as a line-by-line audit against the requirement (spec doc or in-context — nothing is dispatched), Q3 as the same five-question security read of the diff in-context, and Q4 as the same two lens reads in-context — then state in the final report that the review was **same-context, not fresh-context**. A silent improvised review is worse than a disclosed degraded one.
 
 Then, in session: **verify each finding yourself** (re-run; don't trust the report either) → strengthen the test → **re-confirm RED** — a strengthening that cannot go RED has no teeth; rewrite it → repair the impl → GREEN. A finding that is really a *requirement* question → ask the human (SPEC bucket); never resolve it alone.
 
@@ -128,5 +139,5 @@ Then, in session: **verify each finding yourself** (re-run; don't trust the repo
 ## Red Flags — STOP
 - About to start Phase 1 on a direct entry without running the I23 entry scope self-check (or silently ignoring a breached axis with no outer-driver carve-out and no informed non-critical user override on record).
 - About to report done with no Phase-3 review on record (dispatch, or a disclosed degraded mode).
-- Reviewer returned "none" and you wrote the test yourself — re-read its three questions; "none" is earned by concrete probes, never assumed.
+- Reviewer returned "none" and you wrote the test yourself — re-read its four questions; "none" is earned by concrete probes, never assumed.
 - You are silently interpreting an ambiguous requirement the review hasn't surfaced.
