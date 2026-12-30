@@ -81,7 +81,7 @@ When the owner changes the rules mid-round (field: 90 min in, a verbal ruling re
 
 ## Closing order
 
-- **The moment the last CODE merge lands, start the closing full suite** — the closing review and the docs cards run in PARALLEL with it (field: the 26-min suite serialized the close and pushed past the hard limit).
+- **The moment the last CODE merge lands, the closing full suite starts — in CI when the repo's CI runs the full suite (the hand-over row, `closed-pending-CI`; 2026-12-30 ruling: the full suite is CI's), the local run only as the no-CI fallback** — and the closing review and the docs cards run in PARALLEL with it (field: the 26-min suite serialized the close and pushed past the hard limit).
 - The closing review (one TOP read-only reviewer over the whole phase diff) dispositions per-card LOW items: FIX-NOW comment-only → one docs card to a free worker; WAIVE → recorded for the owner. Version bump + release note = a top-authored closing row; the full-suite number lands in the closing board commit.
 - Parked open questions: recorded with options, never decided by the top.
 
